@@ -1,0 +1,119 @@
+name: Jumas Life · Publication Android
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml', 'publication.json']
+  workflow_dispatch:
+  schedule:
+    - cron: '14,49 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: life-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Madmax2901/jumas-life-releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_REPO: Madmax2901/jumas-life-releases
+      EXPECTED: 'd7e8df4bd84858f9a70aad9795dfc252ea9fb7c3a1ccdd436853c81c4613b49e'
+    steps:
+      - name: Vérifier le transfert approuvé par Jumas Dev Manager
+        id: delivery
+        env:
+          APPROVED: ${{ secrets.LIFE_APPROVED_BINARY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "$APPROVED" ]; then echo "Aucun paquet en attente"; exit 0; fi
+          test "$(gh api "repos/$GH_REPO" --jq .private)" = false
+          python3 - <<'PY'
+          import os,json,pathlib,base64,re,urllib.request as u,urllib.parse,hashlib,subprocess
+          b=json.loads(base64.b64decode(os.environ.pop('APPROVED')))
+          n=b['versionName']
+          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',n)
+          assert b['certificateSha256']==os.environ['EXPECTED'] and b['packageName']=='com.jumas.life'
+          assert type(b['versionCode'])==int and b['versionCode']>0
+          assert b['size'] in range(1025,180000001) and re.fullmatch('[a-f0-9]{64}',b['sha256'])
+          assert b['file'].startswith(f'JumasLife-V{n}-') and re.fullmatch(r'JumasLife-V[0-9.]+-[A-Za-z0-9-]{1,32}\.apk',b['file'])
+          versions=json.loads(subprocess.check_output(['gh','release','list','--limit','30','--json','tagName,isDraft,isLatest']))
+          current=next((a['tagName'] for a in versions if a['isLatest']),None)
+          if current:
+              assert re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+',current)
+              old=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GH_REPO']+'/releases/tags/'+current]))
+              if any(a['name']=='latest.json' for a in old['assets']):
+                  if current=='v'+n:
+                      assert any(a['name']==b['file'] and a['digest']=='sha256:'+b['sha256'] for a in old['assets'])
+                      print('Cette version est déjà publique et identique')
+                      raise SystemExit(0)
+                  prev=json.loads(subprocess.check_output(['gh','release','download',current,'-p','latest.json','-O','-']))
+                  assert prev['versionCode']<b['versionCode'] and prev['certificateSha256']==os.environ['EXPECTED']
+          href=b.pop('temporary')
+          parsed=urllib.parse.urlparse(href)
+          assert parsed.scheme=='https' and parsed.hostname in ['release-assets.githubusercontent.com','objects.githubusercontent.com']
+          class NoRedirect(u.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          try:
+              with u.build_opener(NoRedirect).open(href,timeout=45) as response:
+                  binary=response.read(b['size']+1)
+          except Exception:
+              raise SystemExit('Transfert expiré ou indisponible. Relancer le contrôle du Manager.')
+          assert len(binary)==b['size'] and hashlib.sha256(binary).hexdigest()==b['sha256']
+          pathlib.Path(b['file']).write_bytes(binary)
+          pathlib.Path('metadata.json').write_text(json.dumps(b,ensure_ascii=False))
+          pathlib.Path('notes.txt').write_text(b['notes'])
+          pathlib.Path('SHA256SUMS.txt').write_text(b['sha256']+'  '+b['file']+'\n')
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              print('APK='+b['file'],'TAG=v'+n,'CODE='+str(b['versionCode']),'NAME='+n,sep='\n',file=f)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('ready=true',file=f)
+          PY
+      - name: Contrôler la signature, le nom et la version
+        if: steps.delivery.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          tool="$ANDROID_HOME/build-tools/35.0.0"
+          "$tool/apksigner" verify --verbose --print-certs "$APK" | tee cert.txt
+          test "$(grep -c 'certificate SHA-256 digest:' cert.txt)" = 1
+          grep -F "Signer #1 certificate SHA-256 digest: $EXPECTED" cert.txt
+          "$tool/aapt" dump badging "$APK" > badging.txt
+          grep -F "package: name='com.jumas.life' versionCode='$CODE' versionName='$NAME'" badging.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Créer la version puis lire son adresse réelle
+        if: steps.delivery.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" "$APK" SHA256SUMS.txt --title "Jumas Life $TAG · $(basename "$APK" .apk | cut -d- -f3-)" --notes-file notes.txt --latest
+          fi
+          gh api "repos/$GH_REPO/releases/tags/$TAG" > public.json
+          python3 - <<'PY'
+          import json,os,pathlib
+          d=json.load(open('public.json'))
+          assert not d['draft'] and not d['prerelease']
+          m=json.load(open('metadata.json'))
+          a=next(a for a in d['assets'] if a['name']==m['file'])
+          assert a['size']==m['size'] and a['digest']=='sha256:'+m['sha256']
+          url=a['browser_download_url']
+          assert url=='https://github.com/'+os.environ['GH_REPO']+'/releases/download/'+d['tag_name']+'/'+m['file']
+          m.update(apkUrl=url,apk=url,changelog=m['notes'],publishedAt=d['published_at'])
+          pathlib.Path('latest.json').write_text(json.dumps(m,ensure_ascii=False,indent=2))
+          PY
+          gh release upload "$TAG" latest.json
+      - name: Télécharger sans identifiants et comparer les octets
+        if: steps.delivery.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          base="https://github.com/$GH_REPO/releases"
+          for file in "$APK" latest.json SHA256SUMS.txt; do
+            curl --fail --location --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors "$base/download/$TAG/$file" -o "public-$file"
+            cmp "$file" "public-$file"
+          done
+          curl -fsSL --retry 5 --retry-all-errors "$base/latest/download/latest.json" -o current.json
+          cmp current.json latest.json
+          sha256sum "public-$APK"
+          cat latest.json
+          echo "Trois fichiers publics vérifiés, manifeste courant identique."
