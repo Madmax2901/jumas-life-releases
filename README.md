@@ -1,22 +1,28 @@
 # Jumas Life pour Android
 
-Un compagnon numérique local qui peut quitter la clairière d’Azur et explorer l’écran de ton appareil.
+Ton Lumë vit dans sa clairière et se promène sur les écrans Android compatibles. Il peut construire une cabane, pêcher, dessiner ou grimper en prenant appui aux endroits que tu lui montres.
 
-## Éveil · version 0.2.0, build 2
+## Instinct · version 0.3.0, build 3
 
-[**Télécharger l’APK universel signé**](https://github.com/Madmax2901/jumas-life-releases/releases/download/v0.2.0/JumasLife-V0.2.0-Eveil.apk) · [Notes de version](https://github.com/Madmax2901/jumas-life-releases/releases/tag/v0.2.0) · [Somme SHA-256](https://github.com/Madmax2901/jumas-life-releases/releases/download/v0.2.0/SHA256SUMS.txt)
+[**Télécharger l’APK universel signé**](https://github.com/Madmax2901/jumas-life-releases/releases/download/v0.3.0/JumasLife-V0.3.0-Instinct.apk) · [Notes de version](https://github.com/Madmax2901/jumas-life-releases/releases/tag/v0.3.0) · [Somme SHA-256](https://github.com/Madmax2901/jumas-life-releases/releases/download/v0.3.0/SHA256SUMS.txt)
 
-**Tu as déjà Genesis ?** Garde l’application installée. Dans **Réglages**, choisis **Exporter** pour garder une copie de ta partie, puis **Vérifier les mises à jour** et **Télécharger**. Confirme le remplacement dans Android. Si tu as utilisé le lien direct, ouvre le fichier téléchargé et confirme la mise à jour. Ton Lumë doit retrouver son prénom et son journal.
+**Tu as déjà Jumas Life ?** Laisse l’application installée. Dans **Réglages**, choisis **Exporter** si tu souhaites une copie de ta partie, puis **Vérifier les mises à jour** et **Télécharger**. Confirme l’installation Android. Si tu as utilisé le lien direct, ouvre le fichier téléchargé et confirme la mise à jour. Retrouve ton compagnon dans **Lumë → Profil**.
 
-## Premier essai d’Éveil
+## Premier parcours sur ton écran
 
-1. Dans **Habitat**, touche **Explorer**. Lance une expédition de 45 secondes dans la clairière, ouvre le cadeau dans **Album** puis plante la graine dans **Jardin**. Deux minutes plus tard, récolte ton premier cristal.
-2. Choisis **Mini-jeux** et essaie la balle de lumière. Tire la balle vers le bas à gauche et relâche quand les points de la trajectoire traversent le cercle en redescendant.
-3. Choisis **Faire une sieste et rêver**. Dans l’habitat, touche la bulle au-dessus de ton Lumë et relie les cinq étoiles dans l’ordre. Le premier rêve réussi débloque un halo. Une seule récompense est accordée par sieste.
-4. Dans **Rencontres**, invite un voyageur local ou échange un code avec un proche. Le code représente la graine génétique du visiteur. La rencontre se déroule entièrement sur ton appareil. Après trois parties ensemble, donne un prénom à l’œuf familial.
-5. Pour vérifier le mode **Liberté**, essaie le menu rapide sur l’écran d’accueil, pivote l’appareil, puis masque et réaffiche le compagnon depuis la notification.
+1. Dans **Liberté**, active la sortie et reviens à l’accueil Android. Sans réglage, ton Lumë peut déjà escalader le bord et traverser le haut de l’écran.
+2. Touche-le deux fois, choisis **Parcours 1 → Ajouter une prise** puis glisse-le pour aligner ses pattes juste au-dessus d’une icône. Relâche et recommence plus haut.
+3. Choisis **Grimper sur les prises**. Tu peux reprendre le Lumë au vol en le maintenant du doigt.
+4. Si tu changes de page, sélectionne un autre parcours dans son menu. Tu disposes de trois parcours et de huit prises par parcours dans chaque orientation. Les positions sont manuelles. Le Lumë ne lit pas le contenu de ton écran et les prises ne suivent pas les icônes déplacées.
+5. Ouvre **Activités** pour lui lancer la balle ou le regarder construire une cabane. Découvre ses souvenirs dans **Lumë → Profil**.
 
-La météo appartient à l’univers du jeu. Le dialogue utilise des réponses locales. La lecture vocale facultative demande une voix française hors ligne installée dans Android.
+## Retrouver ses habitudes
+
+- **Habitat** réunit le décor, les interactions et les raccourcis utiles.
+- **Lumë** regroupe les soins, le profil, le dialogue et le journal. Sélectionne le fruit puis touche **Nourrir**.
+- **Monde** donne accès aux jeux, aux voyages, au jardin, à l’album et aux rencontres.
+- **Liberté** permet de choisir le mode, la fréquence des initiatives, la taille et la vitesse.
+- **Réglages** regroupe le son, l’affichage, les autorisations, les sauvegardes et les mises à jour.
 
 ## Première installation
 
@@ -25,7 +31,7 @@ La météo appartient à l’univers du jeu. Le dialogue utilise des réponses l
 3. Touche six fois la coquille, choisis un prénom et entre dans la clairière.
 4. Ouvre Liberté, active le mode voulu puis accorde l’affichage par-dessus les applications et les notifications. Reviens sur ton écran d’accueil.
 
-Un double appui ouvre les soins rapides. Maintiens puis déplace ton Lumë et relâche-le. La notification le masque, le réaffiche ou arrête son service. Les applications protégées peuvent bloquer la superposition.
+Un double appui ouvre le menu flottant. Maintiens puis déplace ton Lumë et relâche-le. La notification le masque, le réaffiche ou arrête son service. Les applications protégées peuvent bloquer la superposition.
 
 ## Mises à jour
 
