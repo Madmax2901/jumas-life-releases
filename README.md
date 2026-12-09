@@ -1,12 +1,19 @@
 # Jumas Life pour Android
 
-Ton Lumë vit dans sa clairière et se promène sur les écrans Android compatibles. Il peut construire une cabane, pêcher, dessiner ou grimper en prenant appui aux endroits que tu lui montres.
+Ton Lumë vit dans des mondes que tu peux aménager. Il peut aussi quitter son habitat et se promener sur les écrans Android compatibles.
 
-## Instinct · version 0.3.0, build 3
+## Terra · version 0.4.0, build 4
 
-[**Télécharger l’APK universel signé**](https://github.com/Madmax2901/jumas-life-releases/releases/download/v0.3.0/JumasLife-V0.3.0-Instinct.apk) · [Notes de version](https://github.com/Madmax2901/jumas-life-releases/releases/tag/v0.3.0) · [Somme SHA-256](https://github.com/Madmax2901/jumas-life-releases/releases/download/v0.3.0/SHA256SUMS.txt)
+[**Télécharger l’APK universel signé**](https://github.com/Madmax2901/jumas-life-releases/releases/download/v0.4.0/JumasLife-V0.4.0-Terra.apk) · [Notes de version](https://github.com/Madmax2901/jumas-life-releases/releases/tag/v0.4.0) · [Somme SHA-256](https://github.com/Madmax2901/jumas-life-releases/releases/download/v0.4.0/SHA256SUMS.txt)
 
-**Tu as déjà Jumas Life ?** Laisse l’application installée. Dans **Réglages**, choisis **Exporter** si tu souhaites une copie de ta partie, puis **Vérifier les mises à jour** et **Télécharger**. Confirme l’installation Android. Si tu as utilisé le lien direct, ouvre le fichier téléchargé et confirme la mise à jour. Retrouve ton compagnon dans **Lumë → Profil**.
+Garde Jumas Life installée. Dans **Réglages**, choisis **Exporter** si tu veux une copie de ta partie, puis **Vérifier les mises à jour** et **Télécharger**. Confirme le remplacement dans Android. Tu peux aussi ouvrir directement le fichier APK téléchargé.
+
+## Dans le Lagon de nacre
+
+1. Dans **Monde → Atelier**, choisis le Lagon de nacre et crée ton monde. Tu peux en garder trois. Les Îles suspendues et la Clairière d’Azur sont également disponibles.
+2. Choisis **+ Bassin**, glisse-le sur un cercle puis touche **Voir l’habitat**. Touche le bassin pour inviter ton Lumë à pêcher. La bibliothèque, la fontaine, l’arbre fleuri, le télescope et la cabane déclenchent chacun une activité.
+3. Tu peux déplacer les constructions sur huit emplacements, échanger le nid, les baies et la balle en bas du plan et personnaliser le ciel. La cabane terminée en Liberté rejoint ton refuge actif.
+4. Dans **Lumë → Formes**, adopte la forme que son ADN lui offre dès la naissance. Les autres sont accessibles par les caresses, les ascensions, les rêves, les parties de jeu et les voyages. Les aperçus ne modifient pas son âge. La forme originelle reste disponible.
 
 ## Premier parcours sur ton écran
 
@@ -19,8 +26,8 @@ Ton Lumë vit dans sa clairière et se promène sur les écrans Android compatib
 ## Retrouver ses habitudes
 
 - **Habitat** réunit le décor, les interactions et les raccourcis utiles.
-- **Lumë** regroupe les soins, le profil, le dialogue et le journal. Sélectionne le fruit puis touche **Nourrir**.
-- **Monde** donne accès aux jeux, aux voyages, au jardin, à l’album et aux rencontres.
+- **Lumë** regroupe les soins, le profil, les formes, le dialogue et le journal. Sélectionne le fruit puis touche **Nourrir**.
+- **Monde** donne accès aux jeux, à l’atelier, aux voyages, au jardin, à l’album et aux rencontres.
 - **Liberté** permet de choisir le mode, la fréquence des initiatives, la taille et la vitesse.
 - **Réglages** regroupe le son, l’affichage, les autorisations, les sauvegardes et les mises à jour.
 
